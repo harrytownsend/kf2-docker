@@ -1,0 +1,19 @@
+services:
+  kf2-server:
+    build: .
+    container_name: kf2-server
+    environment:
+      KF2_MAP: KF-BurningParis
+      KF2_PORT: 7777
+      KF2_QUERY_PORT: 27015
+      KF2_WEBADMIN_PORT: 8080
+      KF2_SERVER_NAME: "Last Family Standing"
+      KF2_MAX_PLAYERS: 12
+      KF2_DIFFICULTY: Normal
+      KF2_PASSWORD: "supersecret"
+
+    ports:
+      - "7777:7777/udp"
+      - "27015:27015/udp"
+      - "8080:8080"
+    restart: unless-stopped
